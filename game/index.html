@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-Season Market Garden</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title-block">
+    <h1>🌻 Four-Season Market Garden</h1>
+    <div id="season-line" class="season-line"></div>
+  </div>
+  <div class="top-stats">
+    <span id="day-label" class="pill">Day 1</span>
+    <span id="coins" class="pill coins">30 🪙</span>
+  </div>
+</header>
+
+<nav id="calendar" class="calendar" aria-label="Season calendar"></nav>
+
+<main class="layout">
+  <section class="garden-wrap">
+    <canvas id="garden" width="640" height="460"></canvas>
+    <p id="tool-line" class="tool-line"></p>
+    <p id="message" class="message"></p>
+    <div class="actions">
+      <button id="end-day-btn" class="big-btn">🌙 End Day (N)</button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <section class="panel-box">
+      <h2>🧰 Tools — in hand</h2>
+      <div class="tool-row">
+        <button data-tool="can" class="tool-btn selected">🪣 Watering Can (C)</button>
+        <button data-tool="seed" class="tool-btn">🌱 Plant Seed</button>
+        <button data-tool="harvest" class="tool-btn">🧺 Harvest (H)</button>
+      </div>
+      <p class="hint">Keys: <b>1-4</b> pick seed · <b>W</b> water · <b>H</b> harvest · <b>N</b> end day · <b>S</b> sell</p>
+    </section>
+
+    <section class="panel-box">
+      <h2>🌰 Seed inventory — click to plant, “buy +1” to restock</h2>
+      <div id="seed-shop" class="seed-shop"></div>
+    </section>
+
+    <section class="panel-box">
+      <h2>🧺 Harvest basket</h2>
+      <div id="harvest-basket" class="basket"></div>
+      <button id="sell-btn" class="big-btn stall">🧺 Sell all harvest (S)</button>
+      <p class="hint">Market stall pays coins. Season Star pays <b>double</b> in its season.</p>
+    </section>
+
+    <section class="panel-box">
+      <h2>🪣 Watering can</h2>
+      <button id="can-btn" class="big-btn">🪣 Copper Can — 40🪙</button>
+      <p class="hint">The Copper Can soaks a bed much deeper. One upgrade only.</p>
+    </section>
+
+    <section class="panel-box how">
+      <h2>How to play</h2>
+      <ol>
+        <li>Pick a seed (1-4), click an empty plot to plant it.</li>
+        <li>Water the bed with the can — moist soil carries overnight, dry beds stall.</li>
+        <li>End the day to grow crops. Harvest READY crops, sell them at the stall.</li>
+        <li>Save bed space for the Season Star — it pays double in its season. Festival day is day 7 of each season.</li>
+      </ol>
+    </section>
+  </aside>
+</main>
+
+<div id="overnight" class="overlay"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
